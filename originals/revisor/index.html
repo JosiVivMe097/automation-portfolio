@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta charset="UTF-8">
+    
+    <title>Revisor Editorial</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" id="cepRoot">
+
+    <header class="header">
+        <div class="brand">
+            <img class="brand-mark" src="icons/revisor_logo.svg" alt="">
+            <div class="brand-copy">
+                <strong>Revisor Editorial</strong>
+                <span id="userName">Usuario sin identificar</span>
+            </div>
+        </div>
+        <button class="menu-button" id="btnMenu" title="Opciones">☰</button>
+    </header>
+
+    <!-- INICIO -->
+    <main class="screen active" id="screenHome">
+
+        <section class="ready-card">
+            <div class="ready-icon-wrap">
+                <img class="svg-img ready-icon" src="icons/status.svg" alt="">
+            </div>
+
+            <div class="ready-copy">
+                <strong id="documentStatusTitle">Comprobando documento…</strong>
+                <span id="documentStatusMeta"></span>
+            </div>
+
+            <button class="refresh-mini" id="btnUpdateNote" title="Actualizar contenido">↻</button>
+        </section>
+
+        <section class="note-state" id="noteState">
+            <span class="state-dot"></span>
+            <span id="noteStateText">Actualiza la nota para comenzar.</span>
+        </section>
+
+        <section class="indesign-scope-block">
+            <div class="scope-heading">¿Qué quieres revisar?</div>
+            <div class="scope-actions">
+                <button class="btn btn-primary scope-review" id="btnReviewPage">
+                    <img class="svg-img button-img" src="icons/ai.svg" alt="">
+                    <span>Analizar página</span>
+                </button>
+                <button class="btn btn-secondary scope-review" id="btnReviewSelection">
+                    <img class="svg-img button-img" src="icons/goto.svg" alt="">
+                    <span>Analizar selección</span>
+                </button>
+            </div>
+        </section>
+
+        <p class="helper-text">
+            Página revisa la página activa. Selección revisa solo los cuadros o grupos seleccionados.
+        </p>
+
+        <section class="empty-card" id="emptyReviewCard">
+            <div class="empty-head">Revisión editorial</div>
+            <div class="empty-body">
+                <img class="svg-img empty-icon" src="icons/attention.svg" alt="">
+                <strong>Sin revisión todavía</strong>
+                <span>Las observaciones aparecerán aquí.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CARGA -->
+    <main class="screen" id="screenLoading">
+        <div class="loading">
+            <div class="loading-visual" id="loadingVisual" aria-hidden="true">
+                <div class="loading-ring"></div>
+                <img class="loading-logo" src="icons/revisor_logo.svg" alt="">
+                <div class="loading-success-mark" id="loadingSuccessMark">✓</div>
+            </div>
+            <strong id="loadingTitle">Revisando la nota…</strong>
+            <div class="loading-detected-title hidden" id="loadingDetectedTitleBlock">
+                <span class="loading-title-label">Titular detectado</span>
+                <strong id="loadingDetectedTitle"></strong>
+                <span class="loading-title-support">Estamos comprobando que este titular sea coherente con el contenido de la nota.</span>
+            </div>
+            <span id="loadingMeta">Analizando contenido</span>
+            <span class="loading-estimate" id="loadingEstimate"></span>
+            <div class="loading-progress" aria-hidden="true">
+                <div class="loading-progress-bar"></div>
+            </div>
+            <span class="loading-hint" id="loadingFun">Operación en curso · el panel sigue trabajando</span>
+        </div>
+    </main>
+
+    <!-- RESULTADOS -->
+    <main class="screen" id="screenResults">
+
+        <section class="results-header">
+            <div class="result-status-icon">
+                <img class="svg-img" src="icons/status.svg" alt="">
+            </div>
+
+            <div class="result-title-wrap">
+                <strong id="resultTitle">Revisión completada</strong>
+                <span id="resultMeta"></span>
+            </div>
+        </section>
+<div class="summary-chips" id="summaryChips"></div>
+
+        <section class="issue-card" id="issueCard">
+
+            <div class="issue-top">
+                <div class="issue-kind" id="issueKind">
+                    <img class="svg-img issue-type-img" id="issueTypeIcon" src="icons/attention.svg" alt="">
+                    <span id="issueType">Observación</span>
+                </div>
+
+                <div class="issue-count-nav">
+                    <span id="issueCounter">1 de 1</span>
+                    <button id="btnPrev" title="Anterior">‹</button>
+                    <button id="btnNext" title="Siguiente">›</button>
+                </div>
+            </div>
+
+            <div class="issue-section">
+                <label>Original</label>
+                <div class="text-box original-box" id="issueOriginal"></div>
+            </div>
+
+            <div class="issue-section">
+                <label>Sugerencia</label>
+                <div class="text-box suggestion-box" id="issueSuggestion"></div>
+            </div>
+
+            <div class="issue-section explanation-section">
+                <label>Por qué</label>
+                <p id="issueExplanation"></p>
+            </div>
+
+            <div class="issue-actions">
+                <button class="btn btn-primary action-main" id="btnApply">
+                    <img class="svg-img action-img" id="applyIcon" src="icons/correction.svg" alt="">
+                    <span id="applyText">Corregir</span>
+                </button>
+
+                <button class="btn btn-secondary action-secondary" id="btnGoto">
+                    <img class="svg-img action-img" src="icons/goto.svg" alt="">
+                    <span>Ir al texto</span>
+                </button>
+
+                <button class="btn btn-secondary action-secondary hidden" id="btnManual">Corregí manualmente</button>
+
+                <button class="text-action" id="btnIgnore">Ignorar</button>
+
+                <div class="fact-actions hidden" id="factActions">
+                    <button class="btn btn-primary action-main" id="btnVerified">Verificado</button>
+                    <button class="btn btn-secondary action-secondary" id="btnCorrected">Ya corregí</button>
+                    <button class="btn btn-secondary action-secondary" id="btnFactSearch">Buscar con IA</button>
+                </div>
+            </div>
+
+            <div class="fact-result hidden" id="factResult">
+                <div class="fact-result-title" id="factResultTitle">Resultado de verificación</div>
+                <p id="factResultSummary"></p>
+                <p id="factResultRecommendation"></p>
+                <div id="factResultSources"></div>
+            </div>
+
+        </section>
+
+        <section class="next-block">
+            <div class="next-heading">Otras observaciones</div>
+            <div class="next-list" id="nextList"></div>
+        </section>
+
+        <button class="btn btn-finish" id="btnFinish">
+            Finalizar y guardar
+        </button>
+
+    </main>
+
+    <!-- MENÚ -->
+    <div class="popup-menu hidden" id="menu">
+        <button id="menuHome">Inicio</button>
+        <button id="menuRefresh">Actualizar contenido</button>
+        <button id="menuUser">Identificar / cambiar usuario</button>
+        <button id="menuStructure">Diagnóstico IA (prueba)</button>
+        <div class="divider"></div>
+<div class="divider"></div>
+        <span>Revisor Editorial · CEP</span>
+    </div>
+
+    <div class="modal hidden" id="structureModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <strong>Diagnóstico estructura / payload IA</strong>
+                <button id="btnCloseStructure">×</button>
+            </div>
+            <textarea id="structureText" readonly></textarea>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+</div>
+
+
+
+    <!-- CONFIRMACIÓN WEB — modal propio CEP -->
+    <div class="cep-modal-overlay hidden" id="factConfirmOverlay">
+        <div class="cep-modal">
+            <div class="cep-modal-icon">⌕</div>
+            <div class="cep-modal-content">
+                <div class="cep-modal-title">Buscar este dato en la web</div>
+                <div class="cep-modal-text">
+                    Se consultará solo este dato y no se modificará el texto.
+                </div>
+            </div>
+            <div class="cep-modal-actions">
+                <button class="btn btn-secondary cep-modal-cancel" id="btnFactCancel">Cancelar</button>
+                <button class="btn btn-primary cep-modal-confirm" id="btnFactConfirm">Buscar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cep-modal-overlay hidden" id="prevalidationOverlay">
+        <div class="cep-modal cep-modal-wide">
+            <div class="cep-modal-icon">!</div>
+            <div class="cep-modal-content">
+                <div class="cep-modal-title">Revisa estos campos antes de enviar</div>
+                <div class="cep-modal-text">
+                    Encontramos contenido que podría estar incompleto. Puedes corregirlo o continuar de todos modos.
+                </div>
+                <div class="prevalidation-list" id="prevalidationList"></div>
+            </div>
+            <div class="cep-modal-actions prevalidation-actions">
+                <button class="btn btn-secondary" id="btnPrevalidationCorrect">Corregir antes</button>
+                <button class="btn btn-primary" id="btnPrevalidationContinue">Continuar de todos modos</button>
+            </div>
+        </div>
+    </div>
+
+<script src="parse-state.js"></script><script src="fixture.js"></script></body>
+</html>
+

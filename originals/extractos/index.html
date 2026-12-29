@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extractos</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="shell">
+  <div class="header">
+    <span class="logo">E</span>
+    <div class="brand"><strong>Extractos</strong><span>Texto judicial · Illustrator</span></div>
+    <span class="version">v0.1.4</span>
+    <button type="button" class="refresh" id="refresh" title="Revisar conexión y fuentes">&#8635;</button>
+  </div>
+  <div class="body">
+    <div class="label-row"><span class="field-title">01 <b>Pegar extracto</b></span><span class="secondary-hint">[[B]] &nbsp; [[PT=8]]</span></div>
+    <div class="editor">
+      <textarea id="source" spellcheck="false" placeholder="Pega aquí el texto preparado por ChatGPT…"></textarea>
+      <div class="editor-bottom"><span id="counter">0 caracteres</span><div><button type="button" id="example" class="link">Ejemplo</button><button type="button" id="clear" class="link">Limpiar</button></div></div>
+    </div>
+    <div class="format-line">
+      <div class="format-caption"><b>02 &nbsp; Tamaño</b><span>Frutiger Condensed</span></div>
+      <div class="size-toggle" role="group" aria-label="Tamaño del extracto">
+        <button type="button" class="size-choice selected" data-size="auto" aria-pressed="true">Auto</button>
+        <button type="button" class="size-choice" data-size="8" aria-pressed="false">8 pt</button>
+        <button type="button" class="size-choice" data-size="7.5" aria-pressed="false">7,5 pt</button>
+      </div>
+      <div class="size-hint">Cuerpo final: <b id="size-reading">8 pt</b> &nbsp;·&nbsp; Light + Bold Condensed</div>
+    </div>
+    <div class="preview-heading"><span><b>03</b> &nbsp; Vista previa</span><button type="button" id="toggle-preview" class="toggle-preview" aria-expanded="true">Ocultar ▲</button><span class="preview-hint" id="preview-hint">Sin texto</span></div>
+    <div class="preview" id="preview"><div class="placeholder">El texto formateado aparecerá aquí.</div></div>
+  </div>
+  <div class="footer">
+    <div id="status" class="status neutral" role="status" aria-live="polite"><span class="status-led"></span><span id="status-text">Comprobando Illustrator…</span></div>
+    <button type="button" class="apply" id="apply" disabled><span class="check">&#10003;</span> Aplicar formato <span class="arrow">→</span></button>
+    <div class="foot-hint">Selecciona la caja <b>V</b> o su texto <b>T</b> en Illustrator.</div>
+  </div>
+</div>
+<div class="modal-backdrop" id="confirm-modal" hidden>
+ <div class="modal"><div class="modal-title">Reemplazar contenido</div><p id="confirm-message">El cuadro ya contiene texto.</p><div class="modal-actions"><button id="cancel-replace" type="button">Cancelar</button><button id="confirm-replace" type="button">Reemplazar</button></div></div>
+</div>
+
+<script src="formatter.js"></script><script src="fixture.js"></script></body></html>
+

@@ -1,65 +1,36 @@
-# Josías Villa — Automatización de procesos e integraciones
+# Josías Villa — Colección de proyectos de automatización
 
-Portafolio técnico de soluciones desarrolladas para automatizar trabajo repetitivo, integrar sistemas y mantener flujos fiables. Mi experiencia combina programación, análisis de procesos, IA aplicada, validación y soporte a usuarios reales.
+[**Ver portafolio web**](https://josivivme097.github.io/automation-portfolio/)
 
-**[Abrir demostraciones interactivas](https://josivivme097.github.io/automation-portfolio/)** · [Catálogo completo](docs/projects.md) · [Arquitectura y conexiones](docs/architecture.md) · [Código de las demos](src/logic.mjs) · [Pruebas](tests/logic.test.mjs)
+Colección de herramientas que he desarrollado para automatizar procesos, conectar sistemas y optimizar operaciones: automatización editorial en Adobe, integración con IA, gestión de proyectos, mensajería y herramientas de datos.
 
-> Este repositorio es una muestra independiente con datos ficticios. Los proyectos institucionales originales permanecen privados. Las interfaces aquí son demostraciones reconstruidas y el código ilustra patrones técnicos representativos; no constituye una copia del software de producción.
+## Explorar proyectos
 
-```mermaid
-flowchart LR
-  A["Origen: documentos, archivos, eventos"] --> B["Validación y contrato"]
-  B --> C["Motor de dominio"]
-  C --> D["Adaptador / integración"]
-  D --> E["Resultado verificable"]
-```
+| Proyecto | Ver ficha |
+|---|---|
+| Revisor Editorial IA | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#revisor) |
+| OasisPressTools | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#presstools) |
+| Oasis Illustrator Tools | [Interfaz, evidencia y fuente](https://josivivme097.github.io/automation-portfolio/#illustrator) |
+| Oasis Asignaciones | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#asignaciones) |
+| Oasis Biblioteca Editorial | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#biblioteca) |
+| DevCenter Gotham | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#devcenter) |
+| ExtractosJV | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#extractos) |
+| Chat Delegador | [Interfaz y fuente](https://josivivme097.github.io/automation-portfolio/#chat) |
+| Ecosistema completo | [30 fichas](https://josivivme097.github.io/automation-portfolio/#proyectos) |
 
-## Qué puedes probar
+![Paneles originales en Illustrator CEP](assets/illustrator/iconos-en-cep5.png)
 
-| Demo | Qué demuestra | Código |
-| --- | --- | --- |
-| Revisor Editorial IA | Contrato JSON, validación previa, sugerencias y bloqueo de cambios obsoletos o ambiguos | [Motor](src/logic.mjs) |
-| Oasis Asignaciones | Recomendación geométrica, reservas publicitarias, colisiones y cola idempotente | [Motor](src/logic.mjs) |
-| Chat Delegador | Eventos, duplicados, permisos y validación de firmas de webhook en servidor | [Webhook](src/webhook.mjs) |
-| OasisPressTools | Planificación de operaciones mediante reglas, fechas y destinos sin escrituras | [Motor](src/logic.mjs) |
-| Datos editoriales | Transformación CSV, validación de filas y representación JSON | [Motor](src/logic.mjs) |
+## Qué contiene
 
-
-
-
-
-
-
-La interfaz incluye paneles de revisión, previsualización de maquetas por geometría, cola de trabajo, bandeja de mensajería y transformación de datos.
-
-## Ecosistema completo
-
-El [inventario](docs/projects.md) documenta **25 repositorios originales y cinco iniciativas adicionales**. Distingue: producción, beta, pilotos, desarrollo e investigación. Cada ficha contiene un resumen funcional, tecnologías y conexiones; en la web se puede filtrar por categoría y consultar un contrato de datos representativo.
-
-
+- [Interfaces del proyecto](originals/): HTML/CSS original o exportación de componentes React, con datos ficticios y controladores de demostración desconectados.
+- [Fragmentos originales de código](code/): extractos seleccionados, sin acceso a servicios privados.
+- [Capturas de Illustrator](assets/illustrator/): imágenes originales de referencia y pruebas.
+- [Procedencia y alcance de las muestras](docs/evidence.md).
+- [Patrones interactivos independientes](https://josivivme097.github.io/automation-portfolio/patterns.html), separados de las interfaces originales.
 
 ## Ejecutar localmente
 
-Requiere Node.js 20 o posterior. No necesita dependencias externas ni credenciales.
+    npm start
+    npm test
 
-```sh
-git clone https://github.com/JosiVivMe097/automation-portfolio.git
-cd automation-portfolio
-npm test
-npm start
-```
-
-Abre `http://127.0.0.1:4173`. Los ensayos comprueban errores por documento incompleto, cambios de revisión, coincidencias ambiguas, colisiones, duplicados, roles, firmas, fechas y formato de datos.
-
-## Prácticas de trabajo
-
-- Separación entre la interfaz y la lógica de negocio.
-- Integraciones HTTP/JSON, webhooks y adaptadores; secretos solo en entornos autorizados del servidor.
-- Validación antes de ejecutar, errores explícitos y control humano donde corresponde.
-- Pruebas reproducibles y entornos estables separados de experimentos.
-- Diseño y desarrollo asistido por IA, con revisión, especificación, documentación y validación técnica.
-
-## Contacto profesional
-
-Josías Fernando Villa Alonzo · Ecuador  
-[LinkedIn](https://www.linkedin.com/in/josias-fernando-villa-alonzo-049bb677/)
+Los proyectos completos y su infraestructura conservan sus repositorios originales. Este portafolio no permite efectuar operaciones en producción; los registros y trabajos que se muestran son ficticios. Los estados del catálogo distinguen producción, piloto, beta, prototipo e investigación.

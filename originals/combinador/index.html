@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"></head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oasis · Combinador universal</title><link rel="stylesheet" href="mesa.css">
+<body><header><strong>OASIS <i>/</i> Combinador</strong><button id="home" hidden>Formatos</button><span id="progress"></span><button id="more" title="Opciones" aria-label="Opciones">•••</button></header>
+<main>
+<section id="library"><div class="intro"><div><small>Biblioteca modular</small><h1>Elige el espacio editorial</h1></div><button id="refresh">Actualizar biblioteca</button></div>
+<div class="columns"><div><div id="grid"></div><p class="muted">Cada casilla indica los módulos de ese formato. También puedes combinar piezas más pequeñas.</p>
+<details id="complex"><summary>Superficies compuestas</summary><div id="shapes"></div><button id="draw">Dibujar otra superficie</button></details></div>
+<aside id="overview"></aside></div></section>
+<section id="desk" hidden><div id="work"><div id="sheet"></div><aside>
+<div class="pager"><button id="prev" title="Anterior">←</button><button id="number" title="Ver todas"></button><button id="next" title="Siguiente">→</button></div>
+<small id="level"></small><h2 id="title"></h2><p id="state"></p><div id="actions"><button id="adjust">Ajustar</button><button id="open">Abrir en InDesign</button><button id="reject">Rechazar y continuar</button><button id="approve">Aprobar y continuar</button></div>
+<p id="hint" class="muted"></p></aside></div></section>
+</main>
+<dialog id="modal"><div class="intro"><h2 id="heading"></h2><button id="close">Cerrar ×</button></div><div id="body"></div></dialog>
+<div id="message" hidden role="status"></div>
+<script src="fixture.js"></script></body></html>
+

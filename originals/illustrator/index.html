@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oasis Illustrator Tools</title>
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+    <header class="masthead">
+        <span class="brand" aria-hidden="true"><img class="badge-icon" src="assets/icons/C-solido/brand.svg" alt=""></span>
+        <div><strong>Oasis Illustrator</strong><small>Herramientas editoriales</small></div>
+    </header>
+    <main>
+        <section id="home" class="screen" aria-label="Herramientas">
+            <button type="button" class="tool-card" data-screen="tables">
+                <span class="tool-icon cyan" aria-hidden="true"><img class="badge-icon" src="assets/icons/C-solido/tables.svg" alt=""></span>
+                <strong>Cuadros editoriales</strong><small>Importar, adaptar y generar tablas</small>
+            </button>
+            <button type="button" class="tool-card" data-screen="cmyk">
+                <span class="tool-icon violet" aria-hidden="true"><img class="badge-icon" src="assets/icons/B-color-editorial/cmyk.svg" alt=""></span>
+                <strong>Limpiar colores CMYK</strong><small>Simplificar tintas para impresión</small>
+            </button>
+            <button type="button" class="tool-card" data-screen="canva">
+                <span class="tool-icon amber" aria-hidden="true"><img class="badge-icon" src="assets/icons/B-color-editorial/canva.svg" alt=""></span>
+                <strong>Liberar Canva</strong><small>Máscaras de recorte y grupos</small>
+            </button>
+            <div class="document-card">
+                <small>Mesa activa</small>
+                <strong id="home-dim" aria-live="polite">Consultando Illustrator…</strong>
+                <button type="button" class="refresh icon-button" aria-label="Actualizar mesa activa" title="Actualizar mesa activa"><img src="assets/icons/comunes/refresh.svg" alt=""></button>
+            </div>
+        </section>
+        <section id="tables" class="screen" hidden>
+            <button type="button" class="back" data-screen="home">Todas las herramientas</button>
+            <h1>Cuadros editoriales</h1>
+            <div class="table-dim"><span id="dim" aria-live="polite">Consultando Illustrator…</span> <button type="button" id="refresh" class="refresh icon-button" aria-label="Actualizar mesa activa" title="Actualizar mesa activa"><img src="assets/icons/comunes/refresh.svg" alt=""></button></div>
+            <div class="steps" role="group" aria-label="Pasos de cuadros editoriales">
+                <button type="button" data-step="importar" aria-current="step">Importar</button>
+                <button type="button" data-step="revisar">Revisar</button>
+                <button type="button" data-step="generar">Generar</button>
+            </div>
+            <div id="importar" class="step">
+                <button type="button" class="import-card" id="open">
+                    <img src="assets/icons/comunes/upload.svg" alt="">
+                    <strong>Importar archivo</strong><small>XLSX · DOCX · CSV · TSV · JSON</small>
+                </button>
+                <details class="action-card" id="paste-box">
+                    <summary>Pegar desde Sheets o Excel</summary>
+                    <label class="sr-only" for="paste">Celdas tabuladas</label>
+                    <textarea id="paste" rows="4" placeholder="Pega aquí las celdas tabuladas"></textarea>
+                    <button type="button" id="readPaste">Leer celdas</button>
+                </details>
+                <details class="action-card" id="prompt-box">
+                    <summary>Preparar PDF con ChatGPT</summary>
+                    <p>Adjunta el PDF en ChatGPT junto con este prompt. Después importa el JSON que recibas.</p>
+                    <label class="sr-only" for="promptText">Prompt para ChatGPT</label>
+                    <textarea id="promptText" rows="4" readonly></textarea>
+                    <button type="button" id="prompt">Copiar prompt</button>
+                </details>
+                <button type="button" class="quiet" id="insert-manual">Crear cuadro manual</button>
+            </div>
+            <div id="revisar" class="step" hidden>
+                <div class="tools"><button type="button" id="add">+ Cuadro</button><button type="button" id="save">Guardar JSON</button></div>
+                <div id="editor"></div>
+                <button type="button" class="primary" data-step="generar">Continuar a generar</button>
+            </div>
+            <div id="generar" class="step" hidden>
+                <label class="field">Estilo editorial
+                    <select id="style">
+                        <option value="cyan">Editorial celeste</option>
+                        <option value="gray">Monocromo</option>
+                    </select>
+                </label>
+                <label class="field">Distribución
+                    <select id="fit">
+                        <option value="balanced">Equilibrada</option>
+                        <option value="compact">Compacta</option>
+                        <option value="fill">Llenar mesa de trabajo</option>
+                    </select>
+                </label>
+                <details class="action-card">
+                    <summary>Tipografía</summary>
+                    <label class="field">Cuerpo preferido (pt)<input id="font" type="number" min="5" max="14" step="0.05" value="8.3"></label>
+                    <label class="field">Cuerpo mínimo (pt)<input id="minfont" type="number" min="5" max="14" step="0.05" value="6.5"></label>
+                </details>
+                <button type="button" id="show-preview" class="preview-button">Ver vista previa</button>
+                <button type="button" class="primary" id="generate">Generar cuadros</button>
+                <img id="artwork-preview" class="artwork-preview" alt="Vista previa de los cuadros según la mesa activa" hidden>
+            </div>
+            <div id="status" class="status" role="status"></div>
+        </section>
+        <section id="cmyk" class="screen" hidden>
+            <button type="button" class="back" data-screen="home">Todas las herramientas</button>
+            <h1>Limpiar colores CMYK</h1>
+            <form id="cmyk-form">
+                <fieldset>
+                    <legend>Alcance</legend>
+                    <label class="choice"><input type="radio" name="cmyk-scope" value="selection" checked> Objetos seleccionados</label>
+                    <label class="choice"><input type="radio" name="cmyk-scope" value="document"> Documento completo</label>
+                </fieldset>
+                <label class="field">Eliminar tintas de hasta (%)<input id="cmyk-threshold" type="number" min="0" max="10" step="any" required value="5"></label>
+                <label class="choice"><input id="cmyk-round" type="checkbox"> Redondear CMY a múltiplos de 5</label>
+                <label class="choice"><input id="cmyk-pastel" type="checkbox"> Simplificar colores pastel</label>
+                <p class="callout">Conserva negros puros, grises K, negros compuestos fuertes, imágenes, degradados y tintas planas.</p>
+                <button type="submit" class="primary" id="cmyk-run">Aplicar limpieza</button>
+            </form>
+            <div id="cmyk-status" class="status" role="status"></div>
+        </section>
+        <section id="canva" class="screen" hidden>
+            <button type="button" class="back" data-screen="home">Todas las herramientas</button>
+            <h1>Liberar Canva</h1>
+            <p>Prepara una copia de un archivo AI guardado para editarla en Illustrator.</p>
+            <ul class="callout checklist">
+                <li>Liberar máscaras de recorte</li>
+                <li>Desagrupar objetos</li>
+                <li>Conservar colores y textos editables</li>
+            </ul>
+            <p>Los objetos protegidos y las apariencias especiales detectadas se omiten.</p>
+            <button type="button" class="primary" id="canva-run">Crear copia y liberar</button>
+            <div id="canva-status" class="status" role="status"></div>
+        </section>
+    </main>
+    <footer><span>Illustrator CC 2014</span><span>Oasis · BETA 0.2</span></footer>
+    
+    
+    
+    
+    
+    
+    
+<script src="import-parser.js"></script><script src="fixture.js"></script></body>
+</html>
+

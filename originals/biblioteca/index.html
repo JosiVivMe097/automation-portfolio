@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F05.5 · Oasis · Catalogador editorial</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><div class="brand"><img src="logo.svg" width="36"><b>Oasis</b></div><div class="product">Catalogador <span>editorial</span></div><span class="spacer"></span><span id="saved"></span><button id="sources" hidden></button><button id="family">Familias</button><button id="history" title="Historial" data-i="history"></button><button id="help" title="Atajos de teclado" data-i="keyboard"></button><button disabled id="omit">Omitir página</button><button id="approve" class="primary" disabled> Aprobar y continuar </button></header>
+<main>
+<aside id="library"><div class="pad"><div class="row"><h2>Biblioteca</h2><span id="total" class="pill"></span><span class="spacer"></span><button id="refresh" title="Actualizar biblioteca" data-i="refresh-cw"></button></div>
+<div class="search"><span data-i="search"></span><input id="search" type="search" placeholder="Buscar en biblioteca"></div>
+<a href="galeria.html" style="display:block;background:#006b72;padding:8px;color:white;border-radius:7px;text-decoration:none;text-align:center">Comparar diseños</a><select id="designView" aria-label="Vista de biblioteca"><option value="designs">Diseños únicos</option><option value="all">Todas las fuentes</option><option value="tech">Revisión técnica</option></select><div id="pub" class="tabs"><button data-val="" class="on">Todas</button><button data-val="ED">ED</button><button data-val="CN">CN</button><button data-val="LM">LM</button></div>
+<details id="production" style="margin-top:6px;font-size:12px"><summary style="cursor:pointer;color:#075ab2">Uso habitual y sección</summary>
+<select id="usage" aria-label="Prioridad"><option value="">Toda la biblioteca</option><option value="usual">Habituales</option><option value="todo">Habituales por aprobar</option><option value="alt">Alternativas de Centro</option><option value="ink">Aprobadas sin impresión</option></select>
+<select id="weekday" aria-label="Día de uso"><option value="">Todos los días</option><option value="DOMINGO">Domingo</option><option value="LUNES">Lunes</option><option value="OTROS DIAS DE SEMANA">Otros días de semana</option><option value="DIAS DE SEMANA">Días de semana</option></select>
+<input id="section55" type="search" aria-label="Sección" placeholder="Sección o afinidad">
+</details><div class="filters"><select id="status"><option value="">Editoriales</option><option value="pendientes">Por aprobar</option><option value="borrador">Borradores</option><option value="aprobada">Aprobadas</option><option value="objetos">Asociación pendiente</option><option value="faltan">Vínculos por resolver</option><option value="automaticas">Detecciones automáticas</option><option value="sin">Sin regiones</option><option value="pares">Pares sin revisar</option><option value="listas">Para transferir</option><option value="excluidas">Excluidas</option></select><select id="typeFilter" aria-label="Clasificación de página"><option value="">Todas las composiciones</option><option value="MODULAR">Modular</option><option value="FIJA">Página fija</option><option value="SIN_CLASIFICAR">Sin clasificar</option><option value="SUGERIDA">Posibles páginas fijas</option></select><select id="print"  title="Tipo de impresión"><option value="">Impresión</option><option value="COLOR">Color</option><option value="BN">B/N</option><option value="ND">Sin determinar</option></select></div>
+</div><div id="film"></div><div class="progress"><div class="row"><b id="count"></b><span class="spacer"></span><span id="percent"></span></div><div id="designStats"></div><div class="meter"><div id="meter"></div></div></div></aside>
+<section id="center">
+<div class="bar"><button data-i="panel-left" title="Mostrar u ocultar biblioteca" id="libToggle"></button><button id="prev" data-i="chevron-left" title="Página anterior"></button><span id="pos"></span><button id="next" data-i="chevron-right" title="Página siguiente"></button><div class="sep"></div><div class="title"><b id="name"></b><span id="sub"></span></div><span class="spacer"></span><button id="variant" title="Impresión y variantes"></button><button id="info" data-i="info" title="Datos de maqueta y reserva"></button><button id="undo" data-i="undo-2" title="Deshacer · Ctrl Z"></button><button id="redo" data-i="redo-2" title="Rehacer · Ctrl Y"></button></div>
+<div class="desk"><div id="scroll"><div id="wrap"><div id="paper"><img id="pageImg" draggable="false" alt="Página de InDesign"><div id="gridLayer"></div><div id="boxes"></div><div id="objects"></div><div id="drawing" hidden></div><div id="cutline" hidden></div></div></div></div>
+<div id="tools">
+<button id="pointer" data-i="mouse-pointer-2" title="Seleccionar · V"></button>
+<button id="draw" data-i="square-dashed" title="Dibujar región · R"></button>
+<button id="split" data-i="scissors" title="Dividir región · S"></button>
+<button id="merge" data-i="combine" title="Combinar con otra región · M"></button>
+<button id="remove" data-i="trash-2" title="Eliminar región · Supr"></button><hr>
+<button id="layers" data-i="layers" title="Mostrar u ocultar regiones · O"></button>
+<button id="grid" data-i="grid-3x3" title="Ver retícula · G"></button>
+<button id="snap" data-i="magnet" title="Ajuste magnético a la retícula"></button>
+<button id="hand" data-i="hand" title="Desplazar página · H"></button></div>
+<div id="hint" hidden></div></div>
+<footer><span id="badge"></span><span class="spacer"></span><button id="minus" data-i="minus" title="Alejar"></button><button id="zoom" title="Ajustar página">100%</button><button id="plus" data-i="plus" title="Acercar"></button><button id="fit" data-i="maximize" title="Encajar página · 0"></button><span class="spacer"></span><button id="skip" title="Siguiente pendiente · P">Pendiente <span data-i="arrow-right"></span></button></footer>
+</section>
+<aside id="inspector"></aside>
+</main>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog"><div class="row"><h2 id="dlgtitle"></h2><span class="spacer"></span><button id="close" data-i="x" title="Cerrar"></button></div><div id="body"></div></dialog>
+<script src="fixture.js"></script></body></html>
+
+

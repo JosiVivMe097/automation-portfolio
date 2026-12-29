@@ -1,0 +1,27 @@
+/* Scoped to the tour; no changes to CEP controls or their stacking order. */
+.oasis-onboarding { position:fixed; top:0; right:0; bottom:0; left:0; z-index:10000; overflow:hidden; background:rgba(15,20,17,.66); }
+.oasis-onboarding.has-target { background:transparent; }
+.oasis-onboarding-ring { position:absolute; box-sizing:border-box; border:2px solid #8ecf73; border-radius:8px; box-shadow:0 0 0 9999px rgba(15,20,17,.66); pointer-events:none; }
+.oasis-onboarding-ring[hidden] { display:none; }
+.oasis-onboarding-card { position:absolute; display:flex; flex-direction:column; box-sizing:border-box; width:310px; max-width:calc(100% - 16px); max-height:calc(100% - 16px); overflow:hidden; padding:14px; border:1px solid #c4c2b8; border-radius:12px; background:#faf9f6; color:#181c20; box-shadow:0 8px 26px rgba(0,0,0,.28); font-size:12px; line-height:1.45; animation:oasis-onboarding-enter .15s ease-out; }
+.oasis-onboarding-content { flex:1 1 auto; min-height:0; overflow:auto; }
+.oasis-onboarding-card h2 { margin:5px 0 9px; color:inherit; font-size:16px; line-height:1.25; }
+.oasis-onboarding-card p { margin:0 0 10px; }
+.oasis-onboarding-count { color:#576050; font-size:11px; }
+.oasis-onboarding-card .oasis-onboarding-note { padding:8px; border-left:3px solid #638c47; border-radius:4px; background:#e6eedf; }
+.oasis-onboarding-note[hidden], .oasis-onboarding-extra[hidden] { display:none; }
+.oasis-onboarding-actions { display:flex; flex:0 0 auto; flex-wrap:wrap; align-items:center; margin-top:12px; }
+.oasis-onboarding-actions button { box-sizing:border-box; min-height:30px; margin:0 6px 6px 0; padding:5px 8px; border:1px solid #b8bcb2; border-radius:6px; background:#f0efe8; color:#181c20; font:inherit; cursor:pointer; }
+.oasis-onboarding-actions .oasis-onboarding-next { background:#41672f; border-color:#41672f; color:#fff; }
+.oasis-onboarding-actions .oasis-onboarding-skip { background:transparent; margin-left:auto; }
+.oasis-onboarding-actions button:disabled { opacity:.45; cursor:default; }
+.oasis-onboarding-actions button:focus { outline:2px solid #76a657; outline-offset:2px; }
+.theme-dark .oasis-onboarding-card { background:#292e29; color:#edf0e8; border-color:#555e50; }
+.theme-dark .oasis-onboarding-count { color:#b5c2ad; }
+.theme-dark .oasis-onboarding-note { background:#354530; border-color:#8ecf73; }
+.theme-dark .oasis-onboarding-actions button { background:#3a4237; color:#edf0e8; border-color:#67745f; }
+.theme-dark .oasis-onboarding-actions .oasis-onboarding-next { background:#62854c; border-color:#8ab370; color:#fff; }
+.theme-dark .oasis-onboarding-actions .oasis-onboarding-skip { background:transparent; }
+@keyframes oasis-onboarding-enter { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .oasis-onboarding-card { animation:none; } }
+

@@ -1,0 +1,40 @@
+/* Layout CSS deliberately limited to CEP5-era CEF: blocks, floats, percentages. */
+* { box-sizing:border-box; }
+html, body {margin:0; padding:0; width:100%; height:100%; font:12px/1.45 Arial,'Segoe UI',sans-serif; background:#171c23; color:#eaf0f6; }
+button {font:inherit; cursor:pointer;} button:disabled{cursor:default;opacity:.55;} [hidden]{display:none!important;}
+.shell {min-width:270px; background:#171c23; min-height:100%;}
+.header {height:52px; padding:11px 13px; background:#1d242d; border-bottom:1px solid #303a46; white-space:nowrap;}
+.header:after,.label-row:after,.editor-bottom:after,.format-caption:after,.preview-heading:after {content:'';display:block;clear:both;}
+.logo {float:left; height:30px; width:30px; border-radius:8px; text-align:center; line-height:30px; color:#e9f4ff; font-size:18px; font-weight:bold; background:#316da6; margin-right:10px;}
+.brand {float:left; line-height:16px;} .brand strong{display:block; font-size:15px; font-weight:700; letter-spacing:.1px;} .brand span{display:block; color:#94a5b8; font-size:10px;}
+.version {float:right; font-size:10px; padding-top:8px; color:#7b8da2; margin-left:8px;} .refresh {float:right; background:none; color:#a8b9ca; border:0; font-size:18px; padding:2px 4px; margin-left:8px; margin-top:0;}
+.body {padding:13px 13px 10px;}
+.label-row {margin-bottom:6px; min-height:17px;} .field-title{float:left;color:#7ea6cf;font-size:11px;font-weight:bold;} .field-title b{font-size:12px;color:#edf3fa; margin-left:5px;} .secondary-hint{float:right;color:#7c91a6;font:10px Consolas,monospace; padding-top:2px;}
+.editor {border-radius:7px;border:1px solid #405061;background:#111820; overflow:hidden;} .editor:focus-within{border-color:#4789c6;}
+#source{display:block; width:100%; height:109px; min-height:90px; max-height:340px; resize:vertical; margin:0; padding:11px 12px; background:#111820; color:#e4edf6; border:0; outline:0; font:12px/1.52 Consolas,'Courier New',monospace;}
+#source::placeholder{color:#73879c;} .editor-bottom{height:27px; border-top:1px solid #303c48; background:#19232e; padding:5px 9px; color:#879aaf; font-size:10px;}
+.editor-bottom>span{float:left;} .editor-bottom>div{float:right;}.link{border:0; background:none; padding:0 1px 0 11px; color:#93c5f4; font-size:11px;} .link:hover,.toggle-preview:hover{color:white;}
+.format-line{margin-top:13px; border:1px solid #2f3c4b;border-radius:7px;background:#1c252f;padding:9px 10px 8px;}
+.format-caption {margin-bottom:7px; font-size:11px;} .format-caption b{float:left; color:#e0eaf5;font-size:12px;} .format-caption span{float:right; color:#8499ae;font-size:10px;}
+.size-toggle{height:32px;border:1px solid #35475a;border-radius:6px; background:#141c25; padding:2px; white-space:nowrap; font-size:0;}
+.size-choice {display:inline-block; vertical-align:top; width:33.33%;height:26px; border:1px solid transparent; border-radius:5px; background:transparent; color:#9daec1;font-size:11px;}
+.size-choice.selected{background:#315577; border-color:#5683ae; color:white;font-weight:bold;}.size-hint{padding-top:7px;color:#90a0b0;font-size:10px;} .size-hint b{color:#c7dff8;}
+.preview-heading {margin-top:12px; margin-bottom:6px; height:17px; font-size:12px; } .preview-heading>span:first-child{float:left; font-weight:bold;}.preview-heading b{color:#7ea6cf;}
+.toggle-preview{float:right;border:0;padding:0;background:none;color:#90bde4;font-size:10px;} .preview-hint{float:right;color:#8194a8;font-size:10px; padding-right:12px;}
+.preview{height:75px; overflow:auto; background:#e7ebef; color:#1b2c3c; border:1px solid #acbac8; border-radius:6px; padding:10px 12px; white-space:pre-wrap; word-wrap:break-word; font:12px/1.47 Georgia,'Times New Roman',serif;}
+.preview .bold-preview{font-weight:bold;} .preview .placeholder{color:#8191a0; font:11px/1.5 Arial,sans-serif; padding-top:28px; text-align:center;} .preview.collapsed{display:none;}
+.footer{border-top:1px solid #303a46;padding:10px 13px 12px; background:#1d242d;}
+.status{font-size:11px; line-height:1.36;color:#a5b7c9; padding:0 0 8px; min-height:22px;}
+.status-led{display:inline-block;height:7px;width:7px;border-radius:50%;background:#8295a7;margin-right:6px;vertical-align:middle;}
+.status.success{color:#97dfc1;}.status.success .status-led{background:#4bd19d;}.status.error{color:#ff9b9b;}.status.error .status-led{background:#ff7878;}.status.warn{color:#ffd49b;}.status.warn .status-led{background:#f6b968;}
+.apply{width:100%; height:39px; border:1px solid #6eb9ff; border-radius:7px; color:#10253b; font-size:13px;font-weight:bold; background:#82bbf1; background:linear-gradient(#97caff,#72ace6);}
+.apply:hover:not(:disabled){background:#a6d3ff;} .check{float:left;margin-left:10px;} .arrow{float:right;margin-right:10px;} .foot-hint{padding-top:7px;color:#768a9e;font-size:10px;text-align:center;}
+.modal-backdrop{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,10,16,.82);z-index:20;padding:55px 12px 0;}
+.modal{border-radius:9px;border:1px solid #465b74; background:#202c3a; padding:17px; max-width:350px;margin:0 auto;color:#eaf2fc; box-shadow:0 6px 28px #0b1018;}
+.modal-title{font-size:15px;font-weight:bold;}.modal p{color:#b8c9db;font-size:12px;line-height:1.45;margin:10px 0 14px;}
+.modal-actions {white-space:nowrap;}.modal-actions button{display:inline-block;width:47%;height:34px; border-radius:6px;margin:0 1%;}.modal-actions button:first-child{background:#26384b;border:1px solid #556b81;color:#e5edf7;}.modal-actions button:last-child{background:#89bdf3;border:1px solid #99c9fc;color:#10223a;font-weight:bold;}
+@media (max-width:304px) {.secondary-hint{display:none}.version{display:none}.format-caption span{font-size:9px}.preview-hint{padding-right:5px}}
+
+/* Preview placeholder is plain text, not editable content. */
+.preview .placeholder-icon{display:none;}
+

@@ -1,0 +1,11 @@
+html, body { margin:0; min-height:100%; background:#d4d2ca; color:#292d29; font-family:Arial, Helvetica, sans-serif; font-size:12px; }
+/* Let the body's current theme paint the viewport after sections collapse. */
+html { background:transparent; }
+body { overflow-y:auto; }
+button, input, select { font-family:Arial, Helvetica, sans-serif; }
+button { cursor:pointer; }
+button:disabled { cursor:default; opacity:.48; }
+img { border:0; }
+h1, p { margin:0; }
+button:focus, input:focus, select:focus { outline:1px solid #5c8b64; outline-offset:1px; }
+

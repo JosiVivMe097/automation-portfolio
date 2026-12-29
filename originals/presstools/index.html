@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta charset="utf-8">
+    <title>OasisPressTools</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/tools.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body class="theme-dark">
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><span class="theme-scene" aria-hidden="true"><span class="theme-cloud cloud-one"></span><span class="theme-cloud cloud-two"></span><span class="theme-stars"><i></i><i></i><i></i></span></span><span class="theme-thumb"><img id="theme-icon" src="assets/icons/lucide/sun.svg" alt=""></span></button>
+                <div id="medium-switch" class="oasis-medium-switch" role="group" aria-label="Seleccionar medio" data-value="ED">
+                    <span class="switch-thumb" aria-hidden="true"><span class="medium-option-pop"><span id="medium-thumb-content" class="switch-thumb-content medium-option-label">ED</span></span></span>
+                    <button class="oasis-medium-option medium-ed is-active" type="button" data-value="ED" data-medium="ED" aria-pressed="true"><span class="medium-option-label">ED</span></button><button class="oasis-medium-option medium-cn" type="button" data-value="CN" data-medium="CN" aria-pressed="false"><span class="medium-option-label">CN</span></button><button class="oasis-medium-option medium-lm" type="button" data-value="LM" data-medium="LM" aria-pressed="false"><span class="medium-option-label">LM</span></button>
+                </div>
+            </div>
+        </header>
+
+        <section class="panel-section status-card" aria-label="Estado operativo" aria-live="polite">
+            <div class="status-display">
+                <header class="led-top-row"><strong id="led-medium" class="led-medium medium-ed">EL DIARIO</strong><span id="led-operator" class="led-operator" hidden></span><time id="led-date" class="led-date">—</time></header>
+                <div class="led-data" aria-label="Estado de edición y fotos">
+                    <div class="led-data-row"><span id="led-edition-signal" class="led-signal muted" aria-hidden="true"></span><span id="led-edition" class="led-data-label">EDICIÓN NO CREADA</span><span id="led-pages" class="led-data-value">—</span></div>
+                    <div class="led-data-row"><span id="led-photos-signal" class="led-signal muted" aria-hidden="true"></span><span id="led-photos" class="led-data-label">FOTOS NO ENCONTRADAS</span><span id="led-series" class="led-data-value">—</span></div>
+                </div>
+                <footer class="led-status-row"><span>ESTADO:</span><strong id="led-status" class="led-state-good">LISTO</strong><span id="led-qf-progress" hidden></span></footer>
+                <div id="led-detail" class="led-status-detail" title="" hidden></div>
+            </div>
+            <span id="connection-state-label" hidden>—</span>
+            <div class="status-legacy" hidden><span id="led-page">—</span><span id="edition-context-status">Edición sin crear</span><span id="edition-pages-context">Sin páginas</span><span id="photos-context-status">Fotos sin crear</span><span id="edition-active-context">Sin páginas</span><strong id="status-last">—</strong></div>
+            <div class="status-line" hidden><span>Estado:</span><strong id="status-main">Listo</strong></div>
+            <div class="status-line" hidden><span>Cola:</span><strong id="status-queue">-</strong></div>
+            <div id="dispatch-diagnostic" class="status-line" hidden></div><div id="job-space" class="job-space"></div>
+        </section>
+
+        <div class="date-bar"><label class="field-label" for="edition-date">Fecha</label><div class="oasis-date-control"><input id="edition-date" class="date-input" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" aria-label="Fecha de edición" readonly><input id="edition-date-picker" class="date-picker" type="date" aria-label="Abrir calendario de fecha"></div><button class="icon-button date-folder-button" type="button" title="Abrir carpeta de edición" data-action="abrirCarpeta"><img src="assets/icons/lucide/folder-open.svg" alt="Abrir carpeta de edición"></button></div>
+
+        <section class="panel-section section-edition" data-section="edition">
+            <h2 class="section-heading"><span class="section-title-label">Edición</span><span class="section-dots" aria-hidden="true"></span></h2>
+            <div class="section-content">
+                <div class="cards edition-cards">
+                    <button id="create-edition" class="card card-featured" type="button" data-action="crearEdicion"><span class="card-icon-tile accent-green"><img class="card-icon" src="assets/icons/lucide/file-plus-2.svg" alt=""></span><span class="card-name">Crear edición</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                    <button class="card" type="button" data-action="traerPagina"><span class="card-icon-tile accent-pink"><img class="card-icon" src="assets/icons/lucide/file-down.svg" alt=""></span><span class="card-name">Traer página</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                    <button id="adjust-edition" class="card" type="button" data-action="ajustarEdicion" disabled><span class="card-icon-tile accent-yellow"><img class="card-icon" src="assets/icons/lucide/sliders-horizontal.svg" alt=""></span><span class="card-name">Ajustar páginas</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                    <button class="card" type="button" data-action="compartirPagina"><span class="card-icon-tile accent-blue"><img class="card-icon" src="assets/icons/lucide/file-up.svg" alt=""></span><span class="card-name">Compartir página</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                </div>
+                <div id="edition-running-notice" class="edition-running-notice" role="status" hidden><strong>CREANDO EDICIÓN</strong><span>InDesign puede no responder</span></div>
+                <div class="conditional-actions"><button id="cancel-operation" class="button button-danger conditional-action" type="button" data-action="requestCancelOperation" hidden>Cancelar operación</button>
+                <button id="release-operation-state" class="button button-ghost conditional-action" type="button" data-action="releaseOperationState" hidden>Liberar estado</button></div>
+            </div>
+        </section>
+
+        <section class="panel-section section-assignments" data-section="assignments">
+            <h2 class="section-heading"><span class="section-title-label">Asignaciones</span><span class="section-dots" aria-hidden="true"></span></h2>
+            <div class="section-content"><div class="cards">
+                <button class="card" type="button" data-action="asignaciones"><span class="card-icon-tile accent-yellow"><img class="card-icon" src="assets/icons/lucide/user-check.svg" alt=""></span><span class="card-name">Asignar</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                <button class="card" type="button" data-action="revisarPagina"><span class="card-icon-tile accent-yellow"><img class="card-icon" src="assets/icons/lucide/file-search-2.svg" alt=""></span><span class="card-name">Revisar página</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                <button class="card card-danger" type="button" data-action="eliminarAsignaciones"><span class="card-icon-tile accent-pink"><img class="card-icon" src="assets/icons/lucide/trash-2.svg" alt=""></span><span class="card-name">Eliminar asignaciones</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                <button class="card" type="button" data-action="actualizarLinks"><span class="card-icon-tile accent-yellow"><img class="card-icon" src="assets/icons/lucide/link-2.svg" alt=""></span><span class="card-name">Links</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+            </div>
+                <div id="assignments-feedback" class="assignments-feedback" hidden>
+                    <p id="assignments-feedback-summary" role="status" aria-live="polite"></p>
+                    <button id="assignments-details-toggle" class="button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="result-detail-modal">Ver detalle</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="photo-tools" class="panel-section section-photo" data-section="photo">
+            <h2 class="section-heading"><span class="section-title-label">Fotografía</span><span class="section-dots" aria-hidden="true"></span></h2>
+            <div class="section-content">
+                <div class="destination-row"><select id="photo-destination" class="destination-select" aria-label="Destino de fotografía"></select></div>
+                <div class="photo-aux-row"><button class="icon-button destination-open" type="button" title="Abrir carpeta seleccionada" aria-label="Abrir carpeta seleccionada" data-action="abrirDestinoFotografico"><img src="assets/icons/lucide/folder-open.svg" alt=""></button><button class="icon-button destination-refresh" type="button" title="Actualizar carpetas" aria-label="Actualizar carpetas" data-action="actualizarDestinos"><img src="assets/icons/lucide/rotate-ccw.svg" alt=""></button><button class="button button-ghost new-category" type="button" data-action="nuevaCategoria"><img class="inline-icon" src="assets/icons/lucide/folder-plus.svg" alt="">Nueva carpeta…</button></div>
+                <div class="cards photo-cards">
+                    <button class="card card-featured" type="button" data-action="colocarFoto"><span class="card-icon-tile accent-green"><img class="card-icon" src="assets/icons/lucide/image-plus.svg" alt=""></span><span class="card-name">Colocar foto</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                    <button class="card" type="button" data-action="blancoNegro"><span class="card-icon-tile"><img class="card-icon" src="assets/icons/lucide/circle-half.svg" alt=""></span><span class="card-name">B/N</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                    <button class="card" type="button" data-action="optimizar"><span class="card-icon-tile accent-green"><img class="card-icon" src="assets/icons/lucide/sliders-horizontal.svg" alt=""></span><span class="card-name">Optimizar</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                    <button class="card" type="button" data-action="quitarFondo"><span class="card-icon-tile accent-pink"><img class="card-icon" src="assets/icons/lucide/scan.svg" alt=""></span><span class="card-name">Quitar fondo</span><img class="card-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                </div>
+                <button class="button button-ghost recover-action" type="button" data-action="recuperarFoto"><img class="inline-icon" src="assets/icons/lucide/rotate-ccw.svg" alt="">Recuperar foto fallida</button>
+                <button id="cancel-image-jobs" class="button button-ghost image-cancel-action" type="button" data-action="cancelarTrabajosImagen" disabled>Cancelar operación</button>
+            </div>
+        </section>
+
+        <section class="panel-section section-extras" data-section="extras">
+            <button class="section-toggle" type="button" aria-expanded="true"><span>Herramientas adicionales</span><img src="assets/icons/lucide/chevron-up.svg" alt=""></button>
+            <div class="section-content">
+                <button id="tools-pdf" class="tools-pdf" type="button" data-action="exportarPdfPorPaginas"><img src="assets/icons/lucide/file-down.svg" alt=""><span>Exportar PDF por páginas</span><img class="tools-chevron" src="assets/icons/lucide/chevron-right.svg" alt=""></button>
+                <div class="tools-utilities">
+                    <button class="tools-utility" type="button" data-action="rutasCEP" title="Rutas actuales"><img src="assets/icons/lucide/folder-open.svg" alt=""><span>Rutas</span></button>
+                    <button class="tools-utility" type="button" data-action="preferenciasCEP"><img src="assets/icons/lucide/settings.svg" alt=""><span>Preferencias</span></button>
+                    <button class="tools-utility" type="button" data-action="diagnosticoSistema"><img src="assets/icons/lucide/activity.svg" alt=""><span>Diagnóstico</span></button>
+                    <button class="tools-utility tools-about" type="button" data-action="acercaDe" title="Acerca de" aria-label="Acerca de"><img src="assets/icons/lucide/info.svg" alt=""></button>
+                </div>
+                <div id="tools-feedback" class="tools-feedback" role="status" hidden></div>
+                <div id="tools-recovery" class="tools-recovery" hidden><span>! Estado de Oasis requiere atención</span><button class="button button-ghost" type="button" data-action="recuperarHerramientas">Recuperar</button></div>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <div id="edition-modal" class="modal-overlay" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edition-modal-title">
+        <div id="edition-modal-title" class="modal-title"></div><div id="edition-modal-subtitle" class="modal-subtitle"></div>
+        <div id="edition-choice-step" class="modal-step"><button class="button button-secondary button-block modal-choice" type="button" data-modal-choice="AJUSTAR">Ajustar páginas<span class="edition-choice-detail">Aumentar o reducir el total</span></button><button class="button button-secondary button-block modal-choice" type="button" data-modal-choice="RECREAR">Recrear edición<span class="edition-choice-detail">Eliminar las páginas existentes y crear una nueva edición</span></button></div>
+        <div id="edition-create-step" class="modal-step" hidden><label for="edition-create-total-input" class="field-label">Número total de páginas</label><input id="edition-create-total-input" class="modal-input" type="text" inputmode="numeric" autocomplete="off"><label for="edition-create-initials-input" class="field-label">Iniciales</label><input id="edition-create-initials-input" class="modal-input" type="text" autocomplete="off"><div id="edition-create-error" class="modal-error" aria-live="polite"></div><div class="modal-actions"><button id="edition-create-cancel" class="button button-ghost" type="button">Cancelar</button><button id="edition-create-continue" class="button button-primary" type="button">Continuar</button></div></div>
+        <div id="edition-total-step" class="modal-step" hidden><label for="edition-total-input" class="field-label">Número total de páginas</label><input id="edition-total-input" class="modal-input" type="text" inputmode="numeric" autocomplete="off"><div id="edition-modal-error" class="modal-error" aria-live="polite"></div><div class="modal-actions"><button id="edition-modal-back" class="button button-ghost" type="button">Atrás</button><button id="edition-modal-continue" class="button button-primary" type="button">Continuar</button></div></div>
+        <div id="edition-confirm-step" class="modal-step" hidden><div id="edition-confirm-summary" class="modal-summary"></div><p class="edition-create-hint">Al crear, InDesign puede no responder hasta terminar.</p><div class="modal-actions"><button id="edition-confirm-back" class="button button-ghost" type="button">Volver</button><button id="edition-confirm-create" class="button button-primary" type="button">Crear edición</button></div></div>
+        <button id="edition-modal-cancel" class="button button-ghost button-block modal-cancel" type="button">Cancelar</button>
+    </div></div>
+    <div id="result-detail-modal" class="result-detail-modal" hidden>
+        <div class="result-detail-card" role="dialog" aria-modal="true" aria-labelledby="result-detail-title" aria-describedby="result-detail-summary">
+            <h2 id="result-detail-title" class="result-detail-title"></h2>
+            <p id="result-detail-summary" class="result-detail-summary"></p>
+            <div id="result-detail-body" class="result-detail-body" tabindex="0"></div>
+            <button id="result-detail-close" class="button" type="button">Cerrar</button>
+        </div>
+    </div>
+    <span id="connection-state" class="connection connection-idle" hidden style="display:none">Conectando</span>
+    
+    
+<script src="state.js"></script><script src="fixture.js"></script></body>
+</html>
+

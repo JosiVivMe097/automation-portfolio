@@ -1,0 +1,1714 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    background: #2b2b2b;
+    color: #e8e8e8;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+button {
+    font-family: inherit;
+}
+
+.app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-width: 310px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #2d2d2d;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Invalidación temporal de la única capa raíz para CEP/CEF antiguo. */
+.app.cep-force-repaint {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+.svg-img {
+    display: inline-block;
+    border: 0;
+    vertical-align: middle;
+}
+
+.header {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px 8px;
+}
+
+.brand {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand strong {
+    color: #f6f6f6;
+    font-size: 15px;
+    line-height: 18px;
+}
+
+.brand span {
+    margin-top: 3px;
+    color: #aaa;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #bdbdbd;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.menu-button:hover {
+    background: #3a3a3a;
+}
+
+.screen {
+    display: none;
+    padding: 4px 10px 18px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* INICIO */
+
+.ready-card {
+    min-height: 61px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #4e4e4e;
+    border-radius: 8px;
+    background: #313131;
+}
+
+.ready-icon-wrap {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ready-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.ready-copy {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ready-copy strong {
+    color: #f0f0f0;
+    font-size: 13px;
+}
+
+.ready-copy span {
+    margin-top: 2px;
+    color: #9f9f9f;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.refresh-mini {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 1px solid #575757;
+    border-radius: 6px;
+    background: #383838;
+    color: #d2d2d2;
+    cursor: pointer;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.refresh-mini:hover {
+    background: #444;
+}
+
+.note-state {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 10px 3px 12px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+.state-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #6d6d6d;
+}
+
+.note-state.ready {
+    color: #b7cdbb;
+}
+
+.note-state.ready .state-dot {
+    background: #55d56f;
+}
+
+.btn {
+    min-height: 39px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: #f1f1f1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    border: 1px solid #7569ff;
+    background: linear-gradient(#675cf1, #5249dc);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(#7166fa, #5b51e7);
+}
+
+.btn-secondary {
+    border: 1px solid #626262;
+    background: #393939;
+}
+
+.btn-secondary:hover {
+    background: #454545;
+}
+
+.main-review {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-img {
+    width: 19px;
+    height: 19px;
+    margin-right: 8px;
+}
+
+.helper-text {
+    margin: 8px 4px 15px;
+    color: #888;
+    font-size: 10px;
+    text-align: center;
+}
+
+.empty-card {
+    border: 1px solid #4e4e4e;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #303030;
+}
+
+.empty-head {
+    padding: 10px 11px;
+    border-bottom: 1px solid #454545;
+    color: #ddd;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty-body {
+    min-height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #909090;
+}
+
+.empty-icon {
+    width: 27px;
+    height: 27px;
+    margin-bottom: 9px;
+    opacity: .58;
+}
+
+.empty-body strong {
+    color: #b6b6b6;
+    font-size: 12px;
+}
+
+.empty-body span {
+    margin-top: 4px;
+    font-size: 10px;
+}
+
+/* LOADING */
+
+.loading {
+    height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.spinner {
+    width: 29px;
+    height: 29px;
+    border: 2px solid #555;
+    border-top-color: #7568ff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading strong {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.loading span {
+    margin-top: 5px;
+    color: #999;
+    font-size: 11px;
+}
+
+/* RESULTADOS */
+
+.results-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 4px 9px;
+}
+
+.result-status-icon {
+    width: 29px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-status-icon img {
+    width: 23px;
+    height: 23px;
+}
+
+.result-title-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-title-wrap strong {
+    color: #f2f2f2;
+    font-size: 14px;
+}
+
+.result-title-wrap span {
+    margin-top: 2px;
+    color: #9e9e9e;
+    font-size: 11px;
+}
+
+.summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 2px 2px 11px;
+}
+
+.summary-chip {
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border: 1px solid #505050;
+    border-radius: 14px;
+    background: #333;
+    color: #cfcfcf;
+    font-size: 10px;
+}
+
+.summary-chip img {
+    width: 15px;
+    height: 15px;
+}
+
+.summary-chip b {
+    color: #fff;
+}
+
+.issue-card {
+    padding: 12px;
+    border: 1px solid #565656;
+    border-radius: 9px;
+    background: #303030;
+}
+
+.issue-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.issue-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #3b3640;
+    color: #d7a7f6;
+    font-size: 11px;
+}
+
+.issue-type-img {
+    width: 16px;
+    height: 16px;
+}
+
+.issue-count-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.issue-count-nav span {
+    margin-right: 3px;
+    color: #aaa;
+    font-size: 10px;
+}
+
+.issue-count-nav button {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    background: #373737;
+    color: #ddd;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.issue-section {
+    margin-bottom: 13px;
+}
+
+.issue-section label {
+    display: block;
+    margin: 0 0 5px 2px;
+    color: #8e8e8e;
+    font-size: 10px;
+}
+
+.text-box {
+    min-height: 45px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.original-box {
+    border: 1px solid #484848;
+    background: #292929;
+    color: #e1e1e1;
+}
+
+.suggestion-box {
+    border: 1px solid #425b46;
+    background: #2b342d;
+    color: #b9e8bd;
+}
+
+.explanation-section {
+    margin-bottom: 15px;
+}
+
+.explanation-section p {
+    margin: 0 2px;
+    color: #c2c2c2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.issue-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.issue-actions .btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-img {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}
+
+.text-action {
+    grid-column: 1 / span 2;
+    min-height: 28px;
+    border: 0;
+    background: transparent;
+    color: #9b9b9b;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.text-action:hover {
+    color: #ddd;
+}
+
+.next-block {
+    margin-top: 14px;
+}
+
+.next-heading {
+    margin: 0 3px 7px;
+    color: #bdbdbd;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.next-list {
+    border: 1px solid #4d4d4d;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #303030;
+}
+
+.next-item {
+    width: 100%;
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 0;
+    border-bottom: 1px solid #414141;
+    background: transparent;
+    color: #d0d0d0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.next-item:last-child {
+    border-bottom: 0;
+}
+
+.next-item:hover {
+    background: #383838;
+}
+
+.next-icon {
+    width: 18px;
+    flex: 0 0 18px;
+}
+
+.next-img {
+    width: 16px;
+    height: 16px;
+}
+
+.next-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.next-position {
+    color: #8f8f8f;
+    font-size: 9px;
+}
+
+.btn-finish {
+    width: 100%;
+    margin-top: 12px;
+    border: 1px solid #5e5e5e;
+    background: #3a3a3a;
+}
+
+/* MENÚ / MODAL / TOAST */
+
+.popup-menu {
+    position: fixed;
+    z-index: 50;
+    top: 45px;
+    right: 8px;
+    width: 200px;
+    padding: 5px;
+    border: 1px solid #575757;
+    border-radius: 6px;
+    background: #222;
+    box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+
+.popup-menu button {
+    width: 100%;
+    min-height: 31px;
+    padding: 4px 7px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #ddd;
+    cursor: pointer;
+    font-size: 11px;
+    text-align: left;
+}
+
+.popup-menu button:hover {
+    background: #343434;
+}
+
+.popup-menu span {
+    display: block;
+    padding: 5px 7px 2px;
+    color: #808080;
+    font-size: 9px;
+}
+
+.divider {
+    height: 1px;
+    margin: 4px 0;
+    background: #414141;
+}
+
+.modal {
+    position: fixed;
+    z-index: 80;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 15px;
+    background: rgba(0,0,0,.58);
+}
+
+.modal-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #5a5a5a;
+    border-radius: 7px;
+    background: #292929;
+}
+
+.modal-head {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-bottom: 1px solid #484848;
+}
+
+.modal-head button {
+    width: 27px;
+    height: 27px;
+    border: 0;
+    background: transparent;
+    color: #bbb;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal textarea {
+    flex: 1;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    resize: none;
+    outline: none;
+    background: #202020;
+    color: #d0d0d0;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.toast {
+    position: fixed;
+    z-index: 100;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 11px;
+    border: 1px solid #595959;
+    border-radius: 6px;
+    background: #202020;
+    color: #e0e0e0;
+    box-shadow: 0 5px 18px rgba(0,0,0,.4);
+    font-size: 11px;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* BUILD — ICONOS LIMPIOS / ALCANCE ASSIGNMENT ------------------- */
+
+.svg-img {
+    opacity: .94;
+}
+
+.summary-chip img,
+.issue-type-img,
+.action-img,
+.next-img {
+    opacity: .88;
+}
+
+/*
+    El color vive en el fondo/borde de categoría.
+    Los SVG permanecen gris claro para evitar ruido visual.
+*/
+.chip-correction {
+    border-color: #594d63;
+    background: #37323a;
+}
+
+.chip-coherence {
+    border-color: #465367;
+    background: #30353c;
+}
+
+.chip-attention {
+    border-color: #5d563f;
+    background: #37352f;
+}
+
+.chip-production {
+    border-color: #5b4c40;
+    background: #37322e;
+}
+
+.refresh-mini:disabled {
+    opacity: 1;
+    color: #d2d2d2;
+    cursor: pointer;
+}
+
+
+/* ================================================================
+   OTRAS OBSERVACIONES — ACENTO POR CATEGORÍA
+   ================================================================ */
+
+.next-item {
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.next-item.next-correction {
+    border-left-color: #B987E8;
+    background: rgba(185, 135, 232, .075);
+}
+
+.next-item.next-coherence {
+    border-left-color: #729BFF;
+    background: rgba(114, 155, 255, .075);
+}
+
+.next-item.next-attention {
+    border-left-color: #E6B84D;
+    background: rgba(230, 184, 77, .075);
+}
+
+.next-item.next-production {
+    border-left-color: #E68E59;
+    background: rgba(230, 142, 89, .075);
+}
+
+.next-item.next-correction:hover {
+    background: rgba(185, 135, 232, .14);
+}
+
+.next-item.next-coherence:hover {
+    background: rgba(114, 155, 255, .14);
+}
+
+.next-item.next-attention:hover {
+    background: rgba(230, 184, 77, .14);
+}
+
+.next-item.next-production:hover {
+    background: rgba(230, 142, 89, .14);
+}
+
+
+/* ================================================================
+   AJUSTES MANUALES DE ICONOS
+   ---------------------------------------------------------------
+   ESTA ES LA ZONA QUE PUEDES CAMBIAR TÚ MISMO.
+   Cambia width/height, guarda style.css y vuelve a abrir el panel.
+   ================================================================ */
+
+/* Logo verde de "Nota lista para revisar" */
+.ready-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* Logo verde de "Revisión completada" */
+.result-status-icon img {
+    width: 23px;
+    height: 23px;
+}
+
+/* Logo del botón "Revisar con IA" */
+.button-img {
+    width: 19px;
+    height: 19px;
+}
+
+/* Logo al lado de la categoría de la observación actual */
+.issue-type-img {
+    width: 16px;
+    height: 16px;
+}
+
+/* Logos dentro de Corregir / Ir al texto */
+.action-img {
+    width: 16px;
+    height: 16px;
+}
+
+/* Logos de los contadores superiores */
+.summary-chip img {
+    width: 15px;
+    height: 15px;
+}
+
+/* Logos dentro de "Otras observaciones" */
+.next-img {
+    width: 17px;
+    height: 17px;
+}
+
+/*
+   GROSOR DEL LOGO
+   ----------------
+   NO se controla desde CSS porque los SVG se cargan como <img>.
+
+   Los SVG visibles están en:
+   RevisorEditorialCEP/icons/
+
+   Archivos usados:
+   status.svg
+   ai.svg
+   correction.svg
+   coherence.svg
+   attention.svg
+   production.svg
+   goto.svg
+
+   Para hacer uno más grueso de forma segura:
+   1. abre el SVG original en Illustrator;
+   2. engrosa el trazo / forma allí;
+   3. vuelve a exportarlo;
+   4. reemplaza SOLO el SVG correspondiente.
+
+   No recomendamos añadir stroke-width global al SVG:
+   deforma huecos y detalles interiores.
+*/
+
+
+/* ================================================================
+   ESTADO PERSISTENTE DE REVISIÓN
+   ================================================================ */
+
+.note-state.reviewed {
+    color: #9fd5a9;
+}
+
+.note-state.reviewed .state-dot {
+    background: #61d878;
+}
+
+.note-state.modified {
+    color: #e6bd69;
+}
+
+.note-state.modified .state-dot {
+    background: #e6b84d;
+}
+
+.note-state.partial {
+    color: #b6a1dd;
+}
+
+.note-state.partial .state-dot {
+    background: #a981db;
+}
+
+
+/* Finalizar siempre visible al pie de resultados. */
+.btn-finish {
+    display: block;
+    width: 100%;
+    min-height: 41px;
+    margin-top: 14px;
+    border: 1px solid #655ae0;
+    background: #413a91;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-finish:hover {
+    background: #4b43a4;
+}
+
+
+/* v1.0.3 — fact-check selectivo */
+.fact-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 8px;
+}
+.fact-actions.hidden,
+.fact-result.hidden { display: none; }
+
+.fact-result {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid rgba(127,127,127,.28);
+    border-radius: 8px;
+}
+.fact-result-title {
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+.fact-result p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+.fact-source {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(127,127,127,.18);
+}
+.fact-source span,
+.fact-source small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+.fact-source small {
+    opacity: .72;
+    margin-top: 2px;
+}
+
+
+/* v1.0.5 — recuperar identidad visual por familia editorial */
+.issue-kind-correction {
+    background: rgba(185, 135, 232, .12);
+    border: 1px solid rgba(185, 135, 232, .30);
+    color: #d7a7f6;
+}
+.issue-kind-coherence {
+    background: rgba(114, 155, 255, .12);
+    border: 1px solid rgba(114, 155, 255, .30);
+    color: #9ebcff;
+}
+.issue-kind-attention {
+    background: rgba(230, 184, 77, .12);
+    border: 1px solid rgba(230, 184, 77, .32);
+    color: #e6c56f;
+}
+.issue-kind-production {
+    background: rgba(230, 142, 89, .12);
+    border: 1px solid rgba(230, 142, 89, .32);
+    color: #eead83;
+}
+
+/* Los contadores superiores conservan la misma familia cromática. */
+.chip-correction { color: #d7a7f6; }
+.chip-coherence { color: #9ebcff; }
+.chip-attention { color: #e6c56f; }
+.chip-production { color: #eead83; }
+
+/* El resultado web debe distinguirse de la tarjeta de observación. */
+.fact-result {
+    background: rgba(255,255,255,.025);
+}
+
+
+/* ================================================================
+   v1.0.6 — PALETA CLÁSICA DEL REVISOR
+   Recuperada de la base ScriptUI congelada:
+   Corrección/local = rojo
+   Coherencia = amarillo/naranja
+   Atención = azul
+   Producción = naranja
+   ================================================================ */
+
+.issue-kind-correction {
+    background: rgba(230, 64, 51, .11);
+    border: 1px solid rgba(230, 64, 51, .34);
+    color: #f06d63;
+}
+.issue-kind-coherence {
+    background: rgba(242, 166, 26, .10);
+    border: 1px solid rgba(242, 166, 26, .32);
+    color: #efbd61;
+}
+.issue-kind-attention {
+    background: rgba(51, 140, 242, .11);
+    border: 1px solid rgba(51, 140, 242, .34);
+    color: #79b3f7;
+}
+.issue-kind-production {
+    background: rgba(230, 115, 26, .11);
+    border: 1px solid rgba(230, 115, 26, .34);
+    color: #ee9b59;
+}
+
+/* Chips superiores */
+.chip-correction {
+    border-color: rgba(230, 64, 51, .38);
+    background: rgba(230, 64, 51, .08);
+    color: #f06d63;
+}
+.chip-coherence {
+    border-color: rgba(242, 166, 26, .38);
+    background: rgba(242, 166, 26, .08);
+    color: #efbd61;
+}
+.chip-attention {
+    border-color: rgba(51, 140, 242, .38);
+    background: rgba(51, 140, 242, .08);
+    color: #79b3f7;
+}
+.chip-production {
+    border-color: rgba(230, 115, 26, .38);
+    background: rgba(230, 115, 26, .08);
+    color: #ee9b59;
+}
+
+/* Lista "Otras observaciones" */
+.next-item.next-correction {
+    border-left-color: #e64033;
+    background: rgba(230, 64, 51, .065);
+}
+.next-item.next-coherence {
+    border-left-color: #f2a61a;
+    background: rgba(242, 166, 26, .065);
+}
+.next-item.next-attention {
+    border-left-color: #338cf2;
+    background: rgba(51, 140, 242, .065);
+}
+.next-item.next-production {
+    border-left-color: #e6731a;
+    background: rgba(230, 115, 26, .065);
+}
+.next-item.next-correction:hover { background: rgba(230, 64, 51, .13); }
+.next-item.next-coherence:hover { background: rgba(242, 166, 26, .13); }
+.next-item.next-attention:hover { background: rgba(51, 140, 242, .13); }
+.next-item.next-production:hover { background: rgba(230, 115, 26, .13); }
+
+/* ================================================================
+   MODAL PROPIO DEL CEP
+   ================================================================ */
+.cep-modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, .58);
+}
+
+.cep-modal-overlay.hidden {
+    display: none;
+}
+
+.cep-modal {
+    width: calc(100% - 20px);
+    max-width: 330px;
+    padding: 16px;
+    border: 1px solid #4b4b4b;
+    border-radius: 10px;
+    background: #2c2c2c;
+    box-shadow: 0 16px 40px rgba(0,0,0,.42);
+}
+
+.cep-modal-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: rgba(51, 140, 242, .13);
+    color: #79b3f7;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cep-modal-title {
+    margin-bottom: 6px;
+    color: #f0f0f0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.cep-modal-text {
+    color: #b9b9b9;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.cep-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.cep-modal-actions .btn {
+    min-width: 88px;
+    padding: 8px 12px;
+}
+
+.cep-modal-confirm {
+    flex: 0 0 auto;
+}
+
+.cep-modal-cancel {
+    flex: 0 0 auto;
+}
+
+.cep-modal-wide {
+    max-width: 390px;
+}
+
+.prevalidation-list {
+    max-height: 220px;
+    margin-top: 12px;
+    overflow-y: auto;
+}
+
+.prevalidation-group {
+    margin: 10px 0 5px;
+    color: #d7d7d7;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.prevalidation-item {
+    margin-bottom: 7px;
+    padding: 9px;
+    border-left: 3px solid #f2a61a;
+    background: rgba(242, 166, 26, .08);
+}
+
+.prevalidation-item-title {
+    color: #f0f0f0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.prevalidation-item-message {
+    margin-top: 3px;
+    color: #b9b9b9;
+    font-size: 10px;
+}
+
+.prevalidation-goto {
+    margin-top: 7px;
+    padding: 5px 8px;
+    font-size: 10px;
+}
+
+.prevalidation-actions {
+    align-items: stretch;
+}
+
+.prevalidation-actions .btn {
+    white-space: normal;
+}
+
+
+/* ================================================================
+   v1.0.7 — COLOR POR SUBTIPO
+   Los chips superiores siguen siendo las 4 familias generales.
+   Cada observación usa el subtipo editorial real.
+   ================================================================ */
+
+/* Ortografía / Tildes / Gramática — ROJO */
+.issue-kind-subtype-language-red {
+    background: rgba(230, 64, 51, .11);
+    border: 1px solid rgba(230, 64, 51, .36);
+    color: #f07a70;
+}
+
+/* Puntuación — NARANJA */
+.issue-kind-subtype-punctuation {
+    background: rgba(235, 132, 42, .11);
+    border: 1px solid rgba(235, 132, 42, .36);
+    color: #f0a15e;
+}
+
+/* Sintaxis / Redacción — MORADO */
+.issue-kind-subtype-syntax-wording {
+    background: rgba(151, 94, 230, .12);
+    border: 1px solid rgba(151, 94, 230, .38);
+    color: #c69bf5;
+}
+
+/* Coherencia — AZUL */
+.issue-kind-subtype-coherence-subtype {
+    background: rgba(74, 132, 235, .11);
+    border: 1px solid rgba(74, 132, 235, .36);
+    color: #8bb5f6;
+}
+
+/* Ambigüedad / Atención editorial — AMARILLO */
+.issue-kind-subtype-attention-subtype {
+    background: rgba(226, 184, 68, .10);
+    border: 1px solid rgba(226, 184, 68, .35);
+    color: #e7ca73;
+}
+
+/* Dato por verificar — TURQUESA */
+.issue-kind-subtype-fact {
+    background: rgba(42, 190, 184, .10);
+    border: 1px solid rgba(42, 190, 184, .36);
+    color: #73d7d1;
+}
+
+/* Producción — NARANJA OSCURO */
+.issue-kind-subtype-production-subtype {
+    background: rgba(221, 112, 35, .11);
+    border: 1px solid rgba(221, 112, 35, .36);
+    color: #ec995d;
+}
+
+/* "Otras observaciones" con el mismo código de color */
+.next-item.next-subtype-language-red {
+    border-left-color: #e64033;
+    background: rgba(230, 64, 51, .055);
+}
+.next-item.next-subtype-punctuation {
+    border-left-color: #eb842a;
+    background: rgba(235, 132, 42, .055);
+}
+.next-item.next-subtype-syntax-wording {
+    border-left-color: #975ee6;
+    background: rgba(151, 94, 230, .055);
+}
+.next-item.next-subtype-coherence-subtype {
+    border-left-color: #4a84eb;
+    background: rgba(74, 132, 235, .055);
+}
+.next-item.next-subtype-attention-subtype {
+    border-left-color: #e2b844;
+    background: rgba(226, 184, 68, .055);
+}
+.next-item.next-subtype-fact {
+    border-left-color: #2abeb8;
+    background: rgba(42, 190, 184, .055);
+}
+.next-item.next-subtype-production-subtype {
+    border-left-color: #dd7023;
+    background: rgba(221, 112, 35, .055);
+}
+
+/* Resumen superior: conserva la identidad visual general del CEP. */
+.chip-correction {
+    border-color: rgba(185, 135, 232, .34);
+    background: rgba(185, 135, 232, .08);
+    color: #d7a7f6;
+}
+.chip-coherence {
+    border-color: rgba(114, 155, 255, .34);
+    background: rgba(114, 155, 255, .08);
+    color: #9ebcff;
+}
+.chip-attention {
+    border-color: rgba(230, 184, 77, .34);
+    background: rgba(230, 184, 77, .08);
+    color: #e6c56f;
+}
+.chip-production {
+    border-color: rgba(230, 142, 89, .34);
+    background: rgba(230, 142, 89, .08);
+    color: #eead83;
+}
+
+
+/* ================================================================
+   v1.0.13 CANDIDATA — LOGO + FEEDBACK VISUAL DE PROCESO
+   Cambio estrictamente visual:
+   - No modifica llamadas al host, backend ni lógica editorial.
+   - El loader sigue usando los mismos loadingTitle/loadingMeta.
+   - Animaciones CSS indeterminadas para indicar actividad real del CEP.
+   ================================================================ */
+
+/* Marca: conserva el nombre genérico del producto; el símbolo no lleva nombre propio. */
+.brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 32px;
+    flex: 0 0 43px;
+    display: block;
+    object-fit: contain;
+}
+
+.brand-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Loader principal: sustituye visualmente el spinner simple.
+   Solo usa transform/opacity para máxima compatibilidad con CEP antiguo. */
+.loading {
+    height: calc(100vh - 90px);
+    min-height: 285px;
+    padding: 18px 16px 28px;
+    text-align: center;
+}
+
+.loading-visual {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-ring {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 72px;
+    height: 72px;
+    border: 3px solid #474747;
+    border-top-color: #14B8A6;
+    border-right-color: rgba(20, 184, 166, .45);
+    border-radius: 50%;
+    animation: revisorLoaderSpin 1.05s linear infinite;
+}
+
+.loading-ring::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    right: 2px;
+    top: 8px;
+    border-radius: 50%;
+    background: #14B8A6;
+    box-shadow: 0 0 9px rgba(20, 184, 166, .45);
+}
+
+.loading-logo {
+    position: relative;
+    z-index: 2;
+    width: 47px;
+    height: 36px;
+    display: block;
+    object-fit: contain;
+    animation: revisorLoaderPulse 1.45s ease-in-out infinite;
+}
+
+.loading strong {
+    margin-top: 17px;
+    color: #f0f0f0;
+    font-size: 16px;
+    line-height: 19px;
+}
+
+.loading span {
+    max-width: 280px;
+    margin-top: 5px;
+    color: #a6a6a6;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.loading-detected-title {
+    max-width: 280px;
+    margin-top: 11px;
+    padding: 7px 10px;
+    border-left: 2px solid #14B8A6;
+    background: #303030;
+    text-align: left;
+}
+
+.loading-title-label {
+    display: block;
+    margin-top: 0;
+    color: #8bcfc7;
+    font-size: 10px;
+    line-height: 14px;
+}
+
+.loading-detected-title strong {
+    display: block;
+    margin-top: 2px;
+    color: #e5e5e5;
+    font-size: 13px;
+    line-height: 16px;
+}
+
+.loading-title-support {
+    display: block;
+    margin-top: 5px !important;
+    color: #b8b8b8 !important;
+    font-size: 11px !important;
+    line-height: 15px !important;
+}
+
+.loading-estimate {
+    min-height: 16px;
+    margin-top: 8px !important;
+    color: #c5c5c5 !important;
+    font-size: 11px !important;
+}
+
+.loading-progress {
+    position: relative;
+    width: 72%;
+    min-width: 180px;
+    max-width: 230px;
+    height: 5px;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #424242;
+}
+
+.loading-progress-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 38%;
+    height: 100%;
+    border-radius: 5px;
+    background: #14B8A6;
+    box-shadow: 0 0 7px rgba(20, 184, 166, .28);
+    animation: revisorLoaderBar 1.35s ease-in-out infinite;
+}
+
+.loading-hint {
+    margin-top: 9px !important;
+    color: #777 !important;
+    font-size: 10px !important;
+    letter-spacing: .15px;
+}
+
+@keyframes revisorLoaderSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes revisorLoaderPulse {
+    0%, 100% {
+        opacity: .68;
+        transform: scale(.94);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes revisorLoaderBar {
+    0% {
+        transform: translateX(-120%);
+        opacity: .55;
+    }
+    45% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(325%);
+        opacity: .65;
+    }
+}
+
+/* Respeta sistemas con reducción de movimiento cuando el motor CEP lo soporte. */
+@media (prefers-reduced-motion: reduce) {
+    .loading-ring,
+    .loading-logo,
+    .loading-progress-bar {
+        animation-duration: 3s;
+    }
+}
+
+
+/* ================================================================
+   COMPATIBILIDAD CEP 5 / CC 2014 (CEF antiguo)
+   Mantener junto a las reglas estándar. Chrome/CEF antiguo puede
+   requerir prefijos -webkit- para CSS Animations y Transforms.
+   Este bloque es SOLO visual: no modifica la lógica del revisor.
+   ================================================================ */
+
+.spinner {
+    -webkit-animation: spin .8s linear infinite;
+    animation: spin .8s linear infinite;
+}
+
+.loading-ring {
+    -webkit-animation: revisorLoaderSpin 1.05s linear infinite;
+    animation: revisorLoaderSpin 1.05s linear infinite;
+    -webkit-transform-origin: 50% 50%;
+    transform-origin: 50% 50%;
+}
+
+.loading-logo {
+    -webkit-animation: revisorLoaderPulse 1.45s ease-in-out infinite;
+    animation: revisorLoaderPulse 1.45s ease-in-out infinite;
+    -webkit-transform-origin: 50% 50%;
+    transform-origin: 50% 50%;
+}
+
+.loading-progress-bar {
+    -webkit-animation: revisorLoaderBar 1.35s ease-in-out infinite;
+    animation: revisorLoaderBar 1.35s ease-in-out infinite;
+}
+
+@-webkit-keyframes spin {
+    from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+    to   { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@-webkit-keyframes revisorLoaderSpin {
+    from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+    to   { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@-webkit-keyframes revisorLoaderPulse {
+    0%, 100% {
+        opacity: .68;
+        -webkit-transform: scale(.94);
+        transform: scale(.94);
+    }
+    50% {
+        opacity: 1;
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+}
+
+@-webkit-keyframes revisorLoaderBar {
+    0% {
+        -webkit-transform: translateX(-120%);
+        transform: translateX(-120%);
+        opacity: .55;
+    }
+    45% { opacity: 1; }
+    100% {
+        -webkit-transform: translateX(325%);
+        transform: translateX(325%);
+        opacity: .65;
+    }
+}
+
+
+/* ================================================================
+   v1.0.14 CANDIDATA — FEEDBACK HUMANO + CONFIRMACIÓN VISUAL
+   - Mensajes cambiantes durante esperas largas.
+   - Check visual al confirmar acciones resueltas.
+   - Compatible con CEP 5 / CC 2014 mediante prefijos -webkit-.
+   ================================================================ */
+
+.loading-success-mark {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    margin-top: -26px;
+    border-radius: 50%;
+    background: #183d39;
+    border: 2px solid #14B8A6;
+    color: #bff7ef;
+    font-size: 31px;
+    line-height: 48px;
+    text-align: center;
+    font-weight: 700;
+    opacity: 0;
+    -webkit-transform: scale(.45);
+    transform: scale(.45);
+    pointer-events: none;
+}
+
+.loading-visual.is-success .loading-ring {
+    border-color: #14B8A6;
+    opacity: .35;
+    -webkit-animation: none;
+    animation: none;
+}
+
+.loading-visual.is-success .loading-ring::after {
+    display: none;
+}
+
+.loading-visual.is-success .loading-logo {
+    opacity: 0;
+    -webkit-animation: none;
+    animation: none;
+}
+
+.loading-visual.is-success .loading-success-mark {
+    opacity: 1;
+    -webkit-animation: revisorSuccessPop .38s ease-out 1;
+    animation: revisorSuccessPop .38s ease-out 1;
+}
+
+.loading.is-success .loading-progress {
+    opacity: 0;
+}
+
+.loading.is-success .loading-hint {
+    color: #7ebcb4 !important;
+}
+
+@-webkit-keyframes revisorSuccessPop {
+    0% {
+        opacity: 0;
+        -webkit-transform: scale(.45);
+        transform: scale(.45);
+    }
+    70% {
+        opacity: 1;
+        -webkit-transform: scale(1.08);
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+}
+
+@keyframes revisorSuccessPop {
+    0% {
+        opacity: 0;
+        transform: scale(.45);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ============================================================
+   InDesign v1.0.19 — selector de alcance Página / Selección
+   Compatible con Chromium CEP 5 (sin gap/min()/inset).
+   ============================================================ */
+.indesign-scope-block {
+    margin: 12px 0 0 0;
+}
+
+.scope-heading {
+    margin: 0 0 7px 1px;
+    font-size: 11px;
+    color: #bdbdbd;
+}
+
+.scope-actions {
+    display: -webkit-flex;
+    display: flex;
+    width: 100%;
+}
+
+.scope-actions .scope-review {
+    width: 50%;
+    min-height: 39px;
+}
+
+.scope-actions .scope-review:first-child {
+    margin-right: 5px;
+}
+
+.scope-actions .scope-review:last-child {
+    margin-left: 5px;
+}
+
+/* Legibilidad de espera: alcance local, sin nuevas capas compositoras. */
+#loadingTitle { font-size: 18px; }
+#loadingFun { color: #b8b8b8 !important; font-size: 12px !important; line-height: 1.5; word-wrap: break-word; }
+.loading-detected-title strong { font-size: 14px; word-wrap: break-word; }
+.loading-estimate { font-size: 12px !important; word-wrap: break-word; }
+
